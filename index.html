@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kasus Senyap — Detektif Interaktif</title>
+<meta name="description" content="Website game detektif interaktif. Pilih kasus, kumpulkan bukti, interogasi tersangka, dan pecahkan misteri.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="app">
+  <nav class="site-nav">
+    <span class="brand"><span class="dot"></span> KASUS SENYAP</span>
+    <div class="spacer"></div>
+    <span class="chip">🔍 Detektif Interaktif</span>
+  </nav>
+
+  <header class="hero wrap">
+    <span class="chip purple" style="margin-bottom:20px">🧩 Berbasis teknik forensik nyata</span>
+    <h1>Pecahkan yang<br>tak terpecahkan.</h1>
+    <p>Kumpulkan bukti, jalankan forensik, telusuri ponsel & CCTV, bongkar kebohongan tersangka. Setiap kasus punya plot twist — dan hanya analisis yang teliti bisa menyingkapnya.</p>
+    <div class="meta">
+      <span class="chip">🕯️ TKP + UV + Kaca Pembesar</span>
+      <span class="chip">📱 Ponsel & Jejak Digital</span>
+      <span class="chip">⚗️ Lab Forensik</span>
+      <span class="chip">🗣️ Interogasi + Deteksi Bohong</span>
+      <span class="chip">⚖️ Multiple Endings</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="section-title">Pilih Kasus</div>
+    <div class="case-grid" id="case-grid"></div>
+  </main>
+
+  <footer class="footer">
+    Dibuat sebagai proyek belajar web · HTML · CSS · JavaScript — tanpa server. 🕵️
+  </footer>
+</div>
+
+<!-- Data kasus (tinggal tambah file baru di sini untuk kasus baru) -->
+<script src="cases/case-vila.js"></script>
+<script src="cases/case-galeri.js"></script>
+<script>
+  const diffClass = d => ({'Mudah':'green','Sedang':'orange','Sulit':'red'}[d]||'blue');
+  const grid = document.getElementById('case-grid');
+  const cases = Object.values(window.CASES||{});
+  grid.innerHTML = cases.map((c,i)=>`
+    <div class="case-card">
+      <div class="case-cover">
+        <img src="${c.cover}" alt="${c.title}">
+        <div class="grad"></div>
+        <span class="chip ${diffClass(c.difficulty)} diff">${c.difficulty}</span>
+        <span class="num">KASUS #${String(i+1).padStart(2,'0')}</span>
+      </div>
+      <div class="case-body">
+        <h3>${c.title}</h3>
+        <div class="tagline">${c.tagline}</div>
+        <div class="stats">
+          <span>⏱️ <b>${c.duration}</b></span>
+          <span>🎭 <b>${Object.keys(c.suspects).length} tersangka</b></span>
+          <span>🌀 <b>${c.twist}</b></span>
+        </div>
+        <a class="btn" href="play.html?case=${c.id}">🔍 Buka Kasus</a>
+      </div>
+    </div>`).join('');
+</script>
+</body>
+</html>
